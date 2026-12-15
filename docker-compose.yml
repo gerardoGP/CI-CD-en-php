@@ -1,0 +1,39 @@
+services:
+  web:
+    build: .
+    container_name: pruebacicd_web
+    ports:
+      - "8085:80"
+    volumes:
+      - ./:/var/www/html # Tu código local sincronizado con el contenedor
+    environment:
+      # Variables de entorno que podrías necesitar en tu PHP
+      - DB_HOST=db                 # Nombre del servicio de base de datos
+      - DB_USER=root
+      - DB_PASSWORD=root
+      - DB_NAME=pruebacicd_db
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - pruebacicd-network
+
+  db:
+    image: mysql:8.0.46
+    container_name: pruebacicd_db
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=pruebacicd_db
+    volumes:
+      # Volumen persistente para que la BD no se borre al apagar Docker
+      - db_data:/var/lib/mysql
+    ports:
+      - "3307:3307"
+    networks:
+      - pruebacicd-network
+volumes:
+  db_data:
+networks:
+  pruebacicd-network:
+    driver: bridge
