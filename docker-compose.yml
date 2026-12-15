@@ -17,23 +17,6 @@ services:
     restart: unless-stopped
     networks:
       - pruebacicd-network
-
-  db:
-    image: mysql:8.0.46
-    container_name: pruebacicd_db
-    restart: unless-stopped
-    environment:
-      - MYSQL_ROOT_PASSWORD=root
-      - MYSQL_DATABASE=pruebacicd_db
-    volumes:
-      # Volumen persistente para que la BD no se borre al apagar Docker
-      - db_data:/var/lib/mysql
-    ports:
-      - "3307:3307"
-    networks:
-      - pruebacicd-network
-volumes:
-  db_data:
 networks:
   pruebacicd-network:
     driver: bridge
