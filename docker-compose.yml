@@ -3,7 +3,7 @@ services:
     build: .
     container_name: pruebacicd_web
     ports:
-      - "80:80"
+      - "8085:8085"
     volumes:
       - ./:/var/www/html # Tu código local sincronizado con el contenedor
     environment:
