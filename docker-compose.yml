@@ -7,14 +7,33 @@ services:
     volumes:
       - ./:/var/www/html # Tu código local sincronizado con el contenedor
     environment:
-      # Variables de entorno que podrías necesitar en tu PHP
-      - DB_HOST=db                 # Nombre del servicio de base de datos
+      - DB_HOST=db                 
       - DB_USER=root
       - DB_PASSWORD=root
-      - DB_NAME=pruebacicd_db
+      - DB_NAME=db_prueba
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - pruebacicd-network
+  db:
+    container_name: pruebacicd_db
+    image: mysql:8.0
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: db_prueba
+      MYSQL_ROOT_USER: root
+    volumes:
+      - mysql_data:/var/lib/mysql
+      # por defecto se ejecuta los scripts sql que se encuentren dentro de /docker-entrypoint-initdb.d/ (ordenados alfabeticamente)
+      - ./db/db_prueba.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
     restart: unless-stopped
     networks:
       - pruebacicd-network
 networks:
   pruebacicd-network:
     driver: bridge
+volumes:
+  mysql_data:
