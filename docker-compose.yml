@@ -4,8 +4,6 @@ services:
     container_name: pruebacicd_web
     ports:
       - "8085:8085"
-    volumes:
-      - ./:/var/www/html # Tu código local sincronizado con el contenedor
     environment:
       - DB_HOST=db                 
       - DB_USER=root
