@@ -71,7 +71,6 @@ RUN curl -fsSLO https://nodejs.org/dist/v18.19.1/node-v18.19.1-linux-x64.tar.xz 
 # Copiar tu archivo de configuración de PHP con los límites modificados
 COPY ./custom-php.ini /usr/local/etc/php/conf.d/custom-php.ini
 
-
-
+COPY . /var/www/html
 # Establecer el directorio de trabajo
 WORKDIR /var/www/html
