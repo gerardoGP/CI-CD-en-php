@@ -25,6 +25,7 @@ services:
     environment:
       MYSQL_DATABASE: db_prueba
       MYSQL_ROOT_USER: root
+      MYSQL_ROOT_PASSWORD: root
     volumes:
       - mysql_data:/var/lib/mysql
       # por defecto se ejecuta los scripts sql que se encuentren dentro de /docker-entrypoint-initdb.d/ (ordenados alfabeticamente)
